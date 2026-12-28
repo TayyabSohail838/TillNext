@@ -18,8 +18,8 @@ const SHOW = { all: ['Everyone', 'sky', () => true], ready: ['Reward ready', 'ye
 const STEP = 100; // rows drawn at a time: a shop with thousands of customers stays quick
 export default function CustomerList({ rows }) {
   // The address bar holds the filter, so Back and a shared link show the same list.
-  const asked = useSearchParams().get('show'), show = Object.hasOwn(SHOW, asked ?? '') ? asked : 'all';
-  const [text, setText] = useState(''), [upTo, setUpTo] = useState(STEP), [open, setOpen] = useState(null), q = text.trim();
+  const params = useSearchParams(), asked = params.get('show'), show = Object.hasOwn(SHOW, asked ?? '') ? asked : 'all';
+  const [text, setText] = useState(() => params.get('q') ?? ''), [upTo, setUpTo] = useState(STEP), [open, setOpen] = useState(null), q = text.trim();
   const found = rows.filter((m) => SHOW[show][2](m) && (!q || matches(m, q))), who = rows.find((m) => m.id === open), shut = () => setOpen(null);
   const pick = (k) => { setUpTo(STEP); history.replaceState(null, '', k === 'all' ? location.pathname : `?show=${k}`); };
   return (

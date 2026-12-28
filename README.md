@@ -19,7 +19,7 @@ If PowerShell blocks `npm`, use `npm.cmd run demo`.
 3. Let the owner scan it with their own phone and join. They now hold a card.
 4. Open **Scan a card**, hold their phone to the laptop camera and tap **Confirm stamp**. The stamp lands on their phone.
 5. Open **Overview**, then **Away list**: this is what they pay for.
-6. Ask for the advance. Record it under **Payment** at `/admin`. Build on if 3 of 10 pay.
+6. Ask for the advance. Record it at `/admin`: open the shop, set **Payment** to Paying and fill in the monthly fee. Build on if 3 of 10 pay.
 
 Before the visit, use Settings to put the salon's name, colours and reward on the card.
 

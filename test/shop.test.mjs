@@ -52,7 +52,24 @@ test('no shop set means no rows, and login data is out of reach', async () => {
 
 test('admin functions refuse everyone else', async () => {
   await assert.rejects(pool().query("select * from admin_shops('nobody')"), /not an admin/);
-  await assert.rejects(pool().query("select admin_set_billing('nobody', $1, 'paying')", [A.id]), /not an admin/);
+  await assert.rejects(pool().query("select admin_set_payment('nobody', $1, 'paying', 2500)", [A.id]), /not an admin/);
+  await assert.rejects(pool().query("select * from admin_weeks('nobody')"), /not an admin/);
+});
+
+test('the admin saves a fee, and sees all shops together', async () => {
+  const pay = (status, fee, shop = A.id) => one(pool(), "select admin_set_payment('test-admin', $1, $2, $3) as ok", [shop, status, fee]);
+  assert.equal((await pay('paying', 2500)).ok, true);
+  assert.equal((await pay('paying', 2500, id())).ok, false);
+  await rejects(pay('paying', -1), '23514');
+  await rejects(pay('free', 0), '23514');
+  await fill(A, await newCard(A), 2); await fill(B, await newCard(B), 1);
+  const shops = await many(pool(), "select * from admin_shops('test-admin')"), a = shops.find((s) => s.id === A.id);
+  assert.deepEqual([a.billing_status, a.monthly_fee], ['paying', 2500]);
+  assert.ok(Math.abs(a.trial_days - 30) <= 1);
+  assert.equal(shops.find((s) => s.id === B.id).monthly_fee, null);
+  const weeks = await many(pool(), "select * from admin_weeks('test-admin')");
+  assert.equal(weeks.length, 12);
+  assert.equal(weeks.reduce((t, w) => t + w.first + w.again, 0), shops.reduce((t, s) => t + Number(s.visits_30d), 0));
 });
 
 test('history cannot be edited or deleted', async () => {

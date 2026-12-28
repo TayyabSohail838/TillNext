@@ -1,7 +1,7 @@
 import { head, text } from '@/components/home/font.js';
 import Menu from './Menu.js';
 import s from './dash.module.css';
-// What the dashboard and the scanner share: the menu around every page.
+// What the dashboard, the scanner and the Inovix admin panel share: the menu and top bar around every page.
 export default function Frame({ who, shop, children }) {
   return (
     <div className={`${head.variable} ${text.variable} ${s.dash}`} data-menu={who.role === 'cashier' ? undefined : ''}>

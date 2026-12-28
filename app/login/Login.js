@@ -6,8 +6,8 @@ import Shell from '@/components/home/Shell.jsx';
 import { CardInitial, CardStamps, Shape } from '@/components/home/Shapes.jsx';
 import s from '@/components/home/home.module.css';
 export default function Login() {
-  const [error, setError] = useState(null), [busy, setBusy] = useState(false), [shown, setShown] = useState(false), [ended, setEnded] = useState(false);
-  useEffect(() => setEnded(new URLSearchParams(location.search).has('ended')), []);
+  const [error, setError] = useState(null), [busy, setBusy] = useState(false), [shown, setShown] = useState(false), [why, setWhy] = useState(null);
+  useEffect(() => { const q = new URLSearchParams(location.search); setWhy(q.has('ended') ? 'ended' : q.has('admin') ? 'admin' : null); }, []);
   async function submit(e) {
     e.preventDefault(); setBusy(true); setError(null);
     const f = new FormData(e.currentTarget);
@@ -26,7 +26,7 @@ export default function Login() {
             <div className={`${s.line} ${s.secret}`}><input id="password" name="password" type={shown ? 'text' : 'password'} autoComplete="current-password" {...latin} /><label htmlFor="password">Password</label>
               <button type="button" aria-label={shown ? 'Hide password' : 'Show password'} aria-controls="password" onClick={() => setShown(!shown)}>{shown ? 'Hide' : 'Show'}</button></div>
             <Link href="/forgot" className={s.plain}>Forgot your password?</Link>
-            {ended && !error && <p role="status" className={s.wrong}>You were signed out. Sign in again to go on.</p>}
+            {why && !error && <p role="status" className={s.wrong}>{why === 'admin' ? 'This login cannot open the admin panel. Sign in with the admin login.' : 'You were signed out. Sign in again to go on.'}</p>}
             {error && <p role="alert" className={s.wrong}>{error}</p>}
             <button className={s.button} disabled={busy}>{busy ? 'Signing in…' : 'Sign in'}</button>
           </form>
