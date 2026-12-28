@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import Logo from '@/components/Logo.jsx';
 import './landing.css';
 import QRCode from 'qrcode';
 import CardWheel from '@/components/card-wheel/CardWheel.jsx';
@@ -22,7 +23,7 @@ export default async function Landing({ lang }) {
       <a href="#main" className="skip btn btn-genda">{c.skip}</a>
       <div className="bg-till text-white">
         <header className={`${wrap} flex items-center justify-between py-3`}>
-          <Link href={c.home} className="font-display inline-flex min-h-11 items-center text-2xl font-bold" lang="en" translate="no">TillNext</Link>
+          <Link href={c.home} className="inline-flex min-h-11 items-center"><Logo className="h-8 w-auto" /></Link>
           <nav className="flex items-center gap-6"><Link href="/login" className="inline-flex min-h-11 items-center underline-offset-4 hover:underline">{c.signIn}</Link></nav>
         </header>
       </div>
@@ -60,7 +61,7 @@ export default async function Landing({ lang }) {
           <Cta className="mt-8" />
         </div></section>
       </main>
-      <footer className="bg-till-deep text-white/80"><div className={`${wrap} flex flex-wrap items-center justify-between gap-4 py-8`}><span lang="en" translate="no" className="font-display text-lg font-bold text-white">TillNext</span><Link className="inline-flex min-h-11 items-center underline" href={'/privacy'}>{c.privacy}</Link></div></footer>
+      <footer className="bg-till-deep text-white/80"><div className={`${wrap} flex flex-wrap items-center justify-between gap-4 py-8`}><Logo className="h-7 w-auto text-white" /><Link className="inline-flex min-h-11 items-center underline" href={'/privacy'}>{c.privacy}</Link></div></footer>
     </div>
   );
 }

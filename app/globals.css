@@ -36,7 +36,3 @@
 @keyframes thunk { 0% { transform: rotate(var(--r)) scale(2.3); opacity: 0; } 55% { transform: rotate(var(--r)) scale(.9); opacity: 1; } 100% { transform: rotate(var(--r)) scale(1); } }
 @media (prefers-reduced-motion: reduce) { .thunk { animation: none; } }
 @media print { .no-print { display: none !important; } body { background: #fff; } @page { size: A5; margin: 0; } }
-/* A row that slides sideways and fades where there is more. */
-.slide { scrollbar-width: none; mask-image: linear-gradient(to right, transparent, #000 var(--fade-start, 0px), #000 calc(100% - var(--fade-end, 0px)), transparent); }
-.slide::-webkit-scrollbar { display: none; }
-@media (min-width: 48rem) { .slide { mask-image: none; } }

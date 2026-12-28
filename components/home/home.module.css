@@ -33,7 +33,7 @@
 /* Header */
 /* A card that floats over the page. The space above it and its height add up to 4.25rem, which the stopped sections count on. */
 .bar { position: sticky; z-index: 30; top: .5rem; display: flex; align-items: center; gap: 1.5rem; min-height: 3.75rem; margin: 0 .75rem; padding: 0 .5rem 0 1.25rem; border-radius: 1.25rem; background: var(--panel); box-shadow: 0 .5rem 1.5rem -.5rem rgb(0 0 0 / .6), inset 0 0 0 1px rgb(255 255 255 / .08); }
-.logo { font-family: var(--head); font-size: 1.65rem; font-weight: 800; letter-spacing: -.045em; line-height: 1; }
+.logo svg { display: block; height: 1.9rem; width: auto; }
 .bar .logo { display: inline-flex; align-items: center; min-height: 2.75rem; }
 .nav { position: relative; display: flex; font-size: .95rem; font-weight: 500; }
 .nav a { position: relative; z-index: 1; display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 1rem; border-radius: .8rem; transition: color .25s; }
@@ -78,15 +78,17 @@
 
 .card { container-type: inline-size; position: relative; width: 100%; aspect-ratio: .615; overflow: hidden; border-radius: 6% / 3.7%; color: #fff; box-shadow: 0 1.5rem 3rem -1rem rgb(0 0 0 / .7), inset 0 0 0 1px rgb(255 255 255 / .09); }
 .card::after { content: ""; position: absolute; inset: 0; opacity: .1; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 1 1 0 0 -.9'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"); }
-.edge, .edgeEnd { position: absolute; top: 5%; writing-mode: vertical-rl; font: 700 11cqw/1 var(--head); letter-spacing: -.03em; }
-.edge { left: 7%; transform: rotate(180deg); }
+/* The name from the logo, in the colour of the words around it. Give it a width. */
+.name { display: block; aspect-ratio: 252.3 / 63.1; background: currentColor; mask: url(/site/name.svg) center / 100% 100% no-repeat; }
+.edgeEnd { position: absolute; top: 5%; writing-mode: vertical-rl; font: 700 11cqw/1 var(--head); letter-spacing: -.03em; }
+.edge { position: absolute; left: 7%; top: 5%; width: 38cqw; transform-origin: 0 0; transform: rotate(-90deg) translateX(-100%); }
 .edgeEnd { right: 7%; transform: rotate(180deg); font-variant-numeric: tabular-nums; }
 .dots { position: absolute; left: 41%; top: 5.5%; display: grid; grid-template-columns: repeat(2, 7.5cqw); gap: 2.6cqw; }
 .dots b { aspect-ratio: 1; border-radius: 50%; box-shadow: inset 0 0 0 .8cqw rgb(255 255 255 / .55); }
 .dots b[data-on] { background: #d9d6d6; box-shadow: none; }
 .initial { position: absolute; left: 7%; bottom: 4.5%; width: 86%; }
 .rings { position: absolute; inset: 0; width: 100%; height: 100%; }
-.cardName { position: absolute; right: 6%; bottom: 5%; padding: 1.6cqw 3cqw; border-radius: 1.5cqw; font: 800 12cqw/1 var(--head); letter-spacing: -.045em; }
+.cardName { position: absolute; right: 6%; bottom: 5%; padding: 1.6cqw 3cqw; border-radius: 1.5cqw; } .cardName .name { width: 40cqw; }
 
 /* A phone, and what is on it */
 /* An iPhone: black glass edge, titanium rim, side buttons. The edge is a shadow, not a layer behind
@@ -325,7 +327,7 @@
 .sideFace { left: calc(var(--cover) * .365); top: 0; width: calc(var(--cover) * .27); height: 100%; transform: rotateY(-90deg) translateZ(calc(var(--cover) * .498)); box-shadow: inset 0 0 calc(var(--cover) * .05) rgb(0 0 0 / .18); }
 .sideFace b { position: absolute; left: 50%; top: calc(var(--cover) * .3); writing-mode: vertical-rl; transform: translateX(-50%); white-space: nowrap; font: 700 calc(var(--cover) * .145)/1 var(--head); letter-spacing: -.03em; }
 .sideFace i { position: absolute; left: 50%; top: calc(var(--cover) * .08); width: calc(var(--cover) * .14); aspect-ratio: 1; border-radius: 50%; background: var(--pink); transform: translateX(-50%); }
-.sideFace small { position: absolute; inset: auto 0 calc(var(--cover) * .07); text-align: center; font: 800 calc(var(--cover) * .05)/1 var(--head); letter-spacing: -.03em; }
+.sideFace .name { position: absolute; left: 50%; bottom: calc(var(--cover) * .07); width: calc(var(--cover) * .19); transform: translateX(-50%); }
 .backFace { inset: 0; transform: rotateY(180deg) translateZ(calc(var(--cover) * .135)); }
 .tape > .innerFace { background: color-mix(in srgb, var(--ground) 86%, #000); }
 .innerFace { left: calc(var(--cover) * .365); top: 0; width: calc(var(--cover) * .27); height: 100%; transform: rotateY(90deg) translateZ(calc(var(--cover) * .5)); }
@@ -373,8 +375,8 @@ details[open] .down { transform: rotate(180deg); }
 .pile > div { --t: clamp(0, (var(--s) - var(--wait)) * 2, 1); position: absolute; inset: 0; will-change: transform; transform: translateX(calc(var(--from) * var(--t) * var(--t) * 80vw)) rotate(calc(var(--turn) + var(--from) * var(--t) * var(--t) * 60deg)); }
 .pile .card { box-shadow: 0 0 0 1px rgb(0 0 0 / .12); }
 .pile .card::after { content: none; } /* the grain is slow to draw */
-.wordmark { cursor: default; user-select: none; overflow: clip; margin: clamp(2rem, 4vw, 4rem) calc(var(--edge) * -1) 0; font: 800 28.5vw/.8 var(--head); letter-spacing: -.045em; text-align: center; white-space: nowrap; }
-.wordmark > span { display: block; padding-top: .04em; background: var(--ink); background-clip: text; -webkit-background-clip: text; color: transparent; transform: translateY(calc(var(--s) * 70%)); }
+.wordmark { position: relative; cursor: default; user-select: none; overflow: clip; margin: clamp(2rem, 4vw, 4rem) calc(var(--edge) * -1) 0; padding: 0 1.5vw .5vw; }
+.wordmark > span { display: block; aspect-ratio: 252.3 / 63.1; background: var(--ink); mask: url(/site/name.svg) center / 100% 100% no-repeat; transform: translateY(calc(var(--s) * 70%)); }
 .photoNote { max-width: 17rem; font-size: .875rem; }
 .footGrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; }
 .foot h2 { font-family: var(--text); font-size: 1rem; font-weight: 700; margin-bottom: .4rem; }

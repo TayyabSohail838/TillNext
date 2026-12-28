@@ -29,7 +29,7 @@ const Box = memo(function Box({ i, open, aside, t, lang, qr }) {
   return (
     <div data-box={i} className={s.tape} style={{ transform: `rotateY(${i * STEP}deg) ${stand}`, '--ground': ground, color: ink }}>
       <div className={s.coverFace}>{cover}</div>
-      <div className={s.sideFace}><i /><b>{name}</b><small lang="en">TillNext</small></div>
+      <div className={s.sideFace}><i /><b>{name}</b><em className={s.name} /></div>
       <div className={`${s.coverFace} ${s.backFace}`}>{cover}</div>
       <div className={s.innerFace} />
     </div>);

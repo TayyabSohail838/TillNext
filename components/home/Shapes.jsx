@@ -31,7 +31,7 @@ export function CardInitial({ colour = '#1f1d1d' }) {
   const sheen = `sheen${useId().replace(/\W/g, '')}`; // each card its own: a gradient inside a hidden card does not draw
   return (
     <div dir="ltr" className={s.card} style={{ background: colour }} aria-hidden>
-      <span className={s.edge} lang="en">TillNext</span><span className={s.edgeEnd} lang="en">3 / 5</span>
+      <span className={`${s.name} ${s.edge}`} /><span className={s.edgeEnd} lang="en">3 / 5</span>
       <i className={s.dots}>{Array.from({ length: 5 }, (_, i) => <b key={i} data-on={i < 3 || undefined} />)}</i>
       <svg viewBox="0 0 200 180" className={s.initial}><defs><linearGradient id={sheen} x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#fff" stopOpacity=".9" /><stop offset=".55" stopColor="#fff" stopOpacity=".42" /><stop offset="1" stopColor="#fff" stopOpacity=".8" /></linearGradient></defs>
         <path d="M0 0h142v44H0z" fill={`url(#${sheen})`} /><path d="M49 44h44v136H49z" fill="#000" fillOpacity=".55" /><path d="M93 44v136L49 92V44z" fill={`url(#${sheen})`} /><circle cx="156" cy="153" r="27" fill={`url(#${sheen})`} /></svg>
@@ -46,7 +46,7 @@ export function CardStamps({ colour = 'var(--pink)', ink = '#161111' }) {
           ? <g key={`${x}${y}`}><circle cx={x} cy={y} r="41" strokeWidth="5" strokeDasharray="9 8" /></g>
           : <g key={`${x}${y}`}><circle cx={x} cy={y} r="42" fill="currentColor" stroke="none" /><path d={`M${x - 17} ${y + 1}l12 13 23-27`} stroke={colour} strokeWidth="10" /></g>)))}
       </g></svg>
-      <span className={s.cardName} lang="en" style={{ background: colour }}>TillNext</span>
+      <span className={s.cardName} style={{ background: colour }}><i className={s.name} /></span>
     </div>
   );
 }

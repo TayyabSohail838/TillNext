@@ -104,7 +104,7 @@ test('undo: cashier refused, once only, and never below what was redeemed', asyn
   assert.equal((await withShop(A.id, (db) => S.undo(db, A.owner, a.eventId, id()))).card.count, 0);
   assert.equal((await withShop(A.id, (db) => S.addStamp(db, A.cashier, card.id, id()))).card.count, 1, 'an undone stamp does not hold the limit');
   await fill(A, card, 2);
-  const spent = (await withShop(A.id, C.activity)).find((e) => e.card_id === card.id && e.type === 'add' && !e.undone);
+  const spent = (await withShop(A.id, (db) => C.activity(db))).find((e) => e.card_id === card.id && e.type === 'add' && !e.undone);
   await withShop(A.id, (db) => S.redeem(db, A.owner, card.id, id()));
   await rejects(withShop(A.id, (db) => S.undo(db, A.owner, spent.id, id())), 'not_undoable');
 });
@@ -139,12 +139,38 @@ test('deleting a customer removes the person and keeps the counts', async () => 
 
 test('dashboard figures match the activity log', async () => {
   const s = await withShop(A.id, C.stats);
-  const log = await withShop(A.id, (db) => C.activity(db, 1000));
+  const log = await withShop(A.id, (db) => C.activity(db, { limit: 1000 }));
   const visits = log.filter((e) => e.type === 'add' && !e.undone);
   assert.equal(s.weeks.length, 12);
   assert.equal(s.weeks.reduce((n, w) => n + w.first + w.again, 0), visits.length);
   assert.equal(s.weeks.reduce((n, w) => n + w.first, 0), new Set(visits.map((e) => e.card_id)).size);
   assert.equal(s.rewards, log.filter((e) => e.type === 'redeem' && !e.undone).length);
+});
+
+test('activity filters, pages without gaps, and ignores nonsense', async () => {
+  const card = await newCard(A);
+  await fill(A, card, 3);
+  await withShop(A.id, (db) => S.redeem(db, A.cashier, card.id, id()));
+  const get = (f) => withShop(A.id, (db) => C.activity(db, { limit: 1000, ...f }));
+  const mine = await get({ card: card.id });
+  assert.equal(mine.length, 4);
+  assert.deepEqual((await get({ card: card.id, staff: A.cashier.staffId })).map((e) => e.type), ['redeem']);
+  assert.equal((await get({ card: card.id, type: 'add' })).length, 3);
+  const first = await get({ card: card.id, limit: 2 }), rest = await get({ card: card.id, before: first[1].id });
+  assert.deepEqual([...first, ...rest].map((e) => e.id), mine.map((e) => e.id));
+  const today = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Karachi' });
+  assert.equal((await get({ card: card.id, from: today, to: today })).length, 4);
+  assert.equal((await get({ card: card.id, to: '2020-01-01' })).length, 0);
+  assert.equal((await get({ card: card.id, staff: "x' or 1=1", type: 'drop', from: '2026-02-31', to: 'soon', before: '-' })).length, 4);
+  assert.equal((await withShop(B.id, (db) => C.activity(db, { card: card.id }))).length, 0, 'another shop sees nothing');
+});
+
+test('changing the number of stamps says who gains or loses a reward', async () => {
+  const shop = await makeShop('c-' + id().slice(0, 8));
+  await fill(shop, await newCard(shop), 3); await fill(shop, await newCard(shop), 2); await newCard(shop);
+  const impact = (n) => withShop(shop.id, (db) => C.stampsImpact(db, n));
+  assert.deepEqual([await impact(3), await impact(5), await impact(2)], [{ lose: 0, gain: 0 }, { lose: 1, gain: 0 }, { lose: 0, gain: 1 }]);
+  assert.deepEqual((await withShop(shop.id, C.nearReward)).map((c) => c.ready).sort(), [false, true]);
 });
 
 test('reminders: only with consent, one a week, never twice from two clicks', async () => {

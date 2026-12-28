@@ -40,5 +40,5 @@ export default function Wordmark() {
     if (seen) seen.observe(el);
     return () => { cancelAnimationFrame(frame); if (seen) seen.disconnect(); el.removeEventListener('pointermove', move); el.removeEventListener('pointerdown', move); ends.forEach((x) => el.removeEventListener(x, leave)); };
   }, []);
-  return <div ref={box} className={s.wordmark} aria-hidden><span lang="en" translate="no">TillNext</span></div>;
+  return <div ref={box} className={s.wordmark} aria-hidden><span /></div>;
 }

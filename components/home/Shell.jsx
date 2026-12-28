@@ -1,6 +1,7 @@
 'use client';
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
+import Logo from '@/components/Logo.jsx';
 import { copy } from '@/components/landing/copy.js';
 import { home } from './copy.js';
 import { head, text } from './font.js';
@@ -62,7 +63,7 @@ export default function Shell({ lang, page = false, children }) {
     <div lang={lang} dir={c.dir} className={`${head.variable} ${text.variable} ${s.page}`}>
       <a href="#main" className={`${s.skip} ${s.button}`}>{c.skip}</a>
       <header className={s.bar}>
-        <Link href={c.home} className={s.logo} lang="en" translate="no">TillNext</Link>
+        <Link href={c.home} className={s.logo}><Logo /></Link>
         <nav ref={nav} className={s.nav} aria-label={t.menu}>{links}<i className={s.pill} aria-hidden /></nav>
         {page !== 'login' && <Link href="/login" className={s.signIn}>{c.signIn}</Link>}
         {page !== 'register' && <Link href={REGISTER} className={`${s.button} ${s.barGo}`}>{t.registerShort}</Link>}
