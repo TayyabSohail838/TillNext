@@ -1,0 +1,12 @@
+.section { height: 320vh; height: 320svh; }
+.stage { position: sticky; top: 0; height: 100vh; height: 100svh; display: flex; flex-direction: column; justify-content: center; gap: clamp(1.25rem, 4svh, 2.5rem); max-width: 72rem; margin: 0 auto; padding: 0 1.25rem; }
+.panel { background: #fff; color: var(--color-ink); border-radius: 1.25rem; padding: clamp(1.25rem, 3vw, 2.5rem); }
+.wall { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(.4rem, 1vw, .9rem); margin-top: clamp(1rem, 3.5svh, 2rem); }
+.stamp { position: relative; aspect-ratio: 1; display: grid; place-items: center; border-radius: 50%; border: 2px dashed #aebdb6; background: #fff; color: var(--color-mute); font: 700 clamp(.8rem, 2vw, 1.6rem) / 1 "Gabarito", var(--f-urdu), sans-serif; will-change: transform; }
+/* The ink: a second face that lands on top, the way a rubber stamp does. */
+.stamp::before { content: ""; position: absolute; inset: -2px; border-radius: 50%; background: radial-gradient(circle, var(--color-genda) 56%, #fff 57% 62%, var(--color-genda) 63%); opacity: 0; scale: 1.9; transition: opacity .12s, scale .3s cubic-bezier(.2, .9, .3, 1.2); }
+.stamp > span { position: relative; }
+.stamp[data-on] { border-color: transparent; color: var(--color-till-deep); }
+.stamp[data-on]::before { opacity: 1; scale: 1; }
+@media (max-width: 899px) { .wall { grid-template-columns: repeat(6, minmax(0, 1fr)); max-width: 24rem; } .stamp { font-size: 1.05rem; } }
+@media (prefers-reduced-motion: reduce) { .section, .stage { height: auto; position: static; } .stage { padding-top: 5rem; } .stamp::before { transition: none; } }

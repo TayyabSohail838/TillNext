@@ -1,0 +1,28 @@
+{
+  "name": "tillnext",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "demo": "node scripts/demo.mjs",
+    "demo:reset": "node scripts/demo.mjs --reset",
+    "dev": "node scripts/demo.mjs --dev",
+    "test": "node scripts/test.mjs"
+  },
+  "dependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
+    "better-auth": "^1.7.32",
+    "jsqr": "^1.4.0",
+    "next": "^16.5.3",
+    "pg": "^8.23.1",
+    "postcss": "^8.5.35",
+    "qrcode": "^1.5.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwindcss": "^4.3.5",
+    "web-push": "^4.0.0"
+  },
+  "devDependencies": {
+    "embedded-postgres": "^18.7.0-beta.19"
+  }
+}

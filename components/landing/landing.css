@@ -1,0 +1,35 @@
+/* Unlayered on purpose: Tailwind's font and leading utilities would otherwise
+   win over Nastaliq, which clips at tight line heights. Numbers and English
+   words use the page's own Latin fonts; those have no Urdu letters, so Urdu
+   falls through to Nastaliq. The names match next/font in app/layout.js. */
+.landing:lang(ur), .landing :lang(ur) { font-family: "Instrument Sans", var(--f-urdu), serif; }
+.landing :is(h1, h2, h3, .lang-ur, .font-display):lang(ur) { font-family: "Gabarito", var(--f-urdu), serif; line-height: 1.9; }
+.landing :is(p, li, label, summary):lang(ur):not(.lang-ur, .font-display) { line-height: 2.1; }
+.landing h1:lang(ur) { font-size: clamp(2.1rem, 5vw, 4rem); }
+.landing[dir="rtl"] [lang="en"]:not(.font-display) { font-family: "Instrument Sans", system-ui, sans-serif; line-height: 1.5; }
+.landing[dir="rtl"] .font-display[lang="en"] { font-family: "Gabarito", system-ui, sans-serif; }
+
+/* Calculator: one card per returning customer, held like a hand of cards. */
+.hand { position: relative; height: clamp(16rem, 52vw, 25rem); }
+.hand > span { position: absolute; left: 50%; bottom: 24%; width: clamp(6rem, 16vw, 8.6rem); aspect-ratio: .71; margin-left: calc(clamp(6rem, 16vw, 8.6rem) / -2); padding: .5rem; border-radius: .7rem; background: linear-gradient(155deg, #ffd05a, #f0a30c); color: var(--color-till-deep); box-shadow: 0 .3rem 1rem rgb(11 45 41 / .22), inset 0 0 0 1px rgb(255 255 255 / .5); transform-origin: 50% 145%; transform: rotate(var(--turn)) translateY(40%); opacity: 0; transition: transform .4s var(--glide), opacity .2s; }
+.hand > span[data-in] { transform: rotate(var(--turn)); opacity: 1; }
+.hand > span[data-pays] { background: linear-gradient(155deg, #1c5c53, #11403a); color: #fff; }
+.hand b { font: 700 clamp(.8rem, 1.5vw, 1rem) / 1 "Gabarito", sans-serif; }
+.hand i { position: absolute; left: 50%; top: 56%; width: 56%; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; border: 3px solid currentColor; box-shadow: inset 0 0 0 .3rem transparent, inset 0 0 0 .42rem currentColor; opacity: .5; }
+
+/* Top of the page: the phone leans towards the pointer. */
+.lean { transform-origin: 50% 100%; transition: transform .35s var(--glide); }
+.bubble { animation: bubble .28s var(--glide); transform-origin: 0 0; }
+[dir="rtl"] .bubble { transform-origin: 100% 0; }
+@keyframes bubble { from { opacity: 0; transform: scale(.96) translateY(.5rem); } }
+@media (prefers-reduced-motion: reduce) { .lean, .landing .btn { transition: none; } .bubble { animation: none; } .hand > span { transition: none; } }
+
+/* One curve for everything that glides. Stamps keep their own thump. */
+.landing { --glide: cubic-bezier(.22, 1, .36, 1); }
+.landing .btn { transition: background-color .15s, transform .15s var(--glide); }
+.landing .btn:active { transform: scale(.97); }
+.landing :is(a, button, summary, input) { touch-action: manipulation; }
+.landing :is(.bg-till, .bg-till-deep) :focus-visible { outline-color: #fff; }
+.landing .bg-genda :focus-visible { outline-color: var(--color-till); }
+.skip { position: absolute; z-index: 50; top: .75rem; inset-inline-start: .75rem; }
+.landing .skip:not(:focus) { transform: translateY(-200%); }

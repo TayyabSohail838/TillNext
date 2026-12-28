@@ -1,0 +1,42 @@
+@import "tailwindcss";
+@theme {
+  --color-till: #11403a; --color-till-deep: #0b2d29; --color-genda: #f5b21a; --color-paper: #f1f5f3;
+  --color-ink: #16211e; --color-mute: #55655f; --color-line: #d5dfda; --color-ruby: #b0224a;
+  --color-first: #c98000; --color-again: #00704a;
+}
+@theme inline { --font-sans: var(--f-body), system-ui, sans-serif; --font-display: var(--f-display), system-ui, sans-serif; }
+@layer base {
+  body { background: var(--color-paper); color: var(--color-ink); font-family: var(--f-body), system-ui, sans-serif; }
+  :is(h1, h2, h3) { font-family: var(--f-display), system-ui, sans-serif; font-weight: 700; line-height: 1.1; text-wrap: balance; }
+  h1 { font-size: 1.9rem; } h2 { font-size: 1.25rem; }
+  :is(button, summary, label) { cursor: pointer; } button:disabled { cursor: default; opacity: .55; }
+  /* Two tones, so the ring shows on pale and on dark backgrounds. */
+  :focus-visible { outline: 3px solid var(--color-till); outline-offset: 2px; box-shadow: 0 0 0 2px #fff; }
+  :lang(ur) { font-family: var(--f-urdu), serif; line-height: 2.1; }
+  :is(h1, h2):lang(ur) { font-family: var(--f-urdu), serif; line-height: 1.9; }
+}
+@layer components {
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 2.75rem; padding: .4rem 1.1rem; border-radius: .6rem; font-weight: 600; background: var(--color-till); color: #fff; }
+  .btn:hover:not(:disabled) { background: var(--color-till-deep); }
+  .btn-quiet { background: #fff; color: var(--color-ink); box-shadow: inset 0 0 0 1px var(--color-line); }
+  .btn-quiet:hover:not(:disabled) { background: var(--color-paper); }
+  .btn-genda { background: var(--color-genda); color: var(--color-ink); } .btn-genda:hover:not(:disabled) { background: #ffc23c; }
+  .field { display: block; width: 100%; min-height: 2.75rem; padding: .4rem .8rem; border-radius: .6rem; background: #fff; border: 1px solid #aebdb6; }
+  .field[aria-invalid=true] { border-color: var(--color-ruby); box-shadow: 0 0 0 1px var(--color-ruby); }
+  /* A text button with a finger-sized hit area. In a table it does not make the row taller. */
+  .tap { display: inline-flex; align-items: center; justify-content: center; min-height: 2.75rem; min-width: 2.75rem; }
+  .tbl .tap { margin-block: -.65rem; }
+  .panel { position: relative; background: #fff; border: 1px solid var(--color-line); border-radius: .9rem; padding: 1.25rem; }
+  .err { color: var(--color-ruby); font-weight: 600; }
+  .tbl { width: 100%; text-align: start; border-collapse: collapse; }
+  .tbl th { text-align: start; font-weight: 600; color: var(--color-mute); font-size: .875rem; padding: .5rem .75rem; border-bottom: 1px solid var(--color-line); white-space: nowrap; }
+  .tbl td { padding: .65rem .75rem; border-bottom: 1px solid var(--color-line); } .tbl tr:last-child td { border-bottom: 0; }
+}
+.thunk { animation: thunk .42s cubic-bezier(.2, .9, .3, 1.2) both; }
+@keyframes thunk { 0% { transform: rotate(var(--r)) scale(2.3); opacity: 0; } 55% { transform: rotate(var(--r)) scale(.9); opacity: 1; } 100% { transform: rotate(var(--r)) scale(1); } }
+@media (prefers-reduced-motion: reduce) { .thunk { animation: none; } }
+@media print { .no-print { display: none !important; } body { background: #fff; } @page { size: A5; margin: 0; } }
+/* A row that slides sideways and fades where there is more. */
+.slide { scrollbar-width: none; mask-image: linear-gradient(to right, transparent, #000 var(--fade-start, 0px), #000 calc(100% - var(--fade-end, 0px)), transparent); }
+.slide::-webkit-scrollbar { display: none; }
+@media (min-width: 48rem) { .slide { mask-image: none; } }
