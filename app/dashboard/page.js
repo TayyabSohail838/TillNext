@@ -4,6 +4,7 @@ import { withShop } from '@/lib/db.js';
 import { stats, approvals, away, nearReward, AWAY_DAYS, REMINDER_GAP_DAYS } from '@/lib/customers.js';
 import { dayTime, daysAgo } from '@/lib/when.js';
 import { Top } from '@/components/dash/Top.js';
+import { Fresh } from '@/components/dash/waiting.js';
 import Act from '@/components/dash/Act.js';
 import WeeklyVisits from './WeeklyVisits.js';
 import s from '@/components/dash/dash.module.css';
@@ -22,6 +23,7 @@ export default async function Page() {
   return (
     <>
       <Top title={jobs ? 'To do today' : 'All done for today'} of="tick" shape="bean" colour="pink" lead={jobs ? null : 'Nobody is waiting for you.'} />
+      <Fresh shown={waiting.map((a) => a.id).join()} />
       <div className={s.stack}>
         {jobs > 0 && <section className={s.tasks} aria-label="To do today">
           {remind > 0 && <div className={s.task} style={{ '--c': 'var(--peach)' }}><h2><b>{gone.length}</b> {gone.length === 1 ? 'customer is away' : 'customers are away'}</h2><p>{AWAY_DAYS} days or more since the last visit. You can remind {remind === gone.length ? 'them all' : some(remind, 'of them', 'of them')} today.</p><Link href="/dashboard/away" className={`${s.button} ${s.dark}`}>Remind them</Link></div>}

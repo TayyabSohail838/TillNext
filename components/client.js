@@ -4,6 +4,8 @@ export async function send(url, data, method = 'POST') {
   try { r = await fetch(url, { method, headers: { 'content-type': 'application/json' }, body: method === 'GET' ? undefined : JSON.stringify(data ?? {}) }); }
   catch { throw Object.assign(new Error('No internet. Check the connection and try again.'), { code: 'offline' }); }
   const j = await r.json().catch(() => ({}));
+  // The session ended: no button on this page can work any more.
+  if (r.status === 401 && !url.startsWith('/api/auth/sign-in')) location.href = '/login?ended';
   if (!r.ok) throw Object.assign(new Error(j.message ?? 'That did not go through. Try again.'), { code: j.error, data: j });
   return j;
 }

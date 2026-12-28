@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { send } from '@/components/client.js';
 import StampCard, { lum } from '@/components/StampCard.js';
 import { Dialog } from '@/components/dash/Ask.js';
+import Leave from '@/components/dash/Leave.js';
 import d from '@/components/dash/dash.module.css';
 const contrast = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m); return (x + .05) / (y + .05); };
 async function shrink(file) {
@@ -12,12 +13,13 @@ async function shrink(file) {
   return c.toDataURL('image/png');
 }
 export default function Settings({ shop }) {
-  const [s, setS] = useState(shop), [note, setNote] = useState(null), [busy, setBusy] = useState(false), [ask, setAsk] = useState(null), router = useRouter();
+  const [s, setS] = useState(shop), [saved, setSaved] = useState(shop), [note, setNote] = useState(null), [busy, setBusy] = useState(false), [ask, setAsk] = useState(null), router = useRouter();
   const set = (k) => (e) => { setNote(null); setS({ ...s, [k]: e.target.value }); };
+  const dirty = Object.keys(s).some((k) => String(s[k] ?? '') !== String(saved[k] ?? ''));
   // The server answers with a question when the change gives or takes away a reward.
-  async function save(confirmed) { setBusy(true); setNote(null); setAsk(null); try { await send('/api/shop/settings', { ...s, confirmed }); setNote({ ok: true, m: 'Saved' }); router.refresh(); } catch (x) { if (x.code === 'confirm') setAsk(x.message); else setNote({ m: x.message }); } setBusy(false); }
+  async function save(confirmed) { setBusy(true); setNote(null); setAsk(null); try { await send('/api/shop/settings', { ...s, confirmed }); setSaved(s); setNote({ ok: true, m: 'Saved' }); router.refresh(); } catch (x) { if (x.code === 'confirm') setAsk(x.message); else setNote({ m: x.message }); } setBusy(false); }
   return (
-    <section className={d.settings}><form onSubmit={(e) => { e.preventDefault(); save(false); }} className={`${d.panel} ${d.form}`}><h2 className={d.h2}>Your card</h2>
+    <section className={d.settings}><Leave dirty={dirty} /><form onSubmit={(e) => { e.preventDefault(); save(false); }} className={`${d.panel} ${d.form}`}><h2 className={d.h2}>Your card</h2>
         <label className={d.field}>Shop name<input className={d.input} value={s.name} onChange={set('name')} maxLength={60} autoComplete="off" required /></label>
         <label className={d.field}>Reward<input className={d.input} value={s.reward} onChange={set('reward')} maxLength={80} autoComplete="off" required /></label>
         <div className={d.pair}><label className={d.field}>Stamps needed<input className={d.input} type="number" min={2} max={20} value={s.stamps_needed} onChange={set('stamps_needed')} required /></label>

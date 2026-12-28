@@ -2,10 +2,11 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import s from './dash.module.css';
 export function Dialog({ open, onClose, title, children }) {
-  const box = useRef(null), id = useId();
+  const box = useRef(null), id = useId(), pressed = useRef(false);
   useEffect(() => { const d = box.current; if (open && !d.open) d.showModal(); else if (!open && d.open) d.close(); }, [open]);
   // A question can open inside another dialog, so only this one's own events count. The dialog has no padding of its own, so a click on it is a click outside the panel.
-  return <dialog ref={box} className={s.dialog} aria-labelledby={id} onClose={(e) => { if (e.target === e.currentTarget) onClose(); }} onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}>{open && <div className={s.inside}><h2 id={id} dir="auto">{title}</h2>{children}</div>}</dialog>;
+  // The press must start there too: selecting text in a field often ends outside.
+  return <dialog ref={box} className={s.dialog} aria-labelledby={id} onClose={(e) => { if (e.target === e.currentTarget) onClose(); }} onPointerDown={(e) => { pressed.current = e.target === e.currentTarget; }} onClick={(e) => { if (e.target === e.currentTarget && pressed.current) onClose(); }}>{open && <div className={s.inside}><h2 id={id} dir="auto">{title}</h2>{children}</div>}</dialog>;
 }
 // A button that asks first. run gets the fields of the form, if there are any.
 export default function Ask({ label, className, title, body, yes, danger, run, children }) {

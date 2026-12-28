@@ -12,7 +12,7 @@ export async function generateMetadata({ params }) {
 export default async function Page({ params, searchParams }) {
   const { token } = await params, { lang } = await searchParams;
   const ref = await cardByLink(token).catch((e) => { if (e.code === 'card_not_found') notFound(); throw e; });
-  const c = await withShop(ref.shopId, async (db) => ({ ...await one(db, `select c.name, c.stamp_count as count, c.public_token, p.stamps_needed as needed, p.reward, s.language,
+  const c = await withShop(ref.shopId, async (db) => ({ ...await one(db, `select c.name, least(c.stamp_count, p.stamps_needed) as count, c.public_token, p.stamps_needed as needed, p.reward, s.language,
       json_build_object('name', s.name, 'slug', s.slug, 'logo', s.logo, 'card_colour', s.card_colour, 'stamp_colour', s.stamp_colour) as shop,
       exists (select 1 from consents k where k.card_id = c.id and k.channel = 'reminders' and k.withdrawn_at is null) as reminders
     from cards c join programs p on p.id = c.program_id join shops s on s.id = c.shop_id where c.id = $1`, [ref.cardId]), wallet: await saveUrl(db, ref.cardId) }));

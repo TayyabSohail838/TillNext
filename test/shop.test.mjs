@@ -212,3 +212,25 @@ test('a new owner can register a shop, and only a complete one', async () => {
   for (const [k, code] of [['name', 'fields'], ['reward', 'fields'], ['owner_name', 'fields'], ['card_colour', 'fields'], ['phone', 'bad_phone']])
     assert.throws(() => checkShop({ ...typed, [k]: '' }), (e) => e.code === code, k);
 });
+
+test('the last 4 digits find a customer, also when they start with 0', async () => {
+  await newCard(A, '+923987650123');
+  const find = (q) => withShop(A.id, (db) => C.search(db, q));
+  for (const q of ['0123', '50123', '0398 7650123', '+923987650123']) assert.equal((await find(q)).length, 1, q);
+  assert.equal((await find('123')).length, 0, 'three digits are too few');
+});
+
+test('a deleted customer leaves no stamp request behind', async () => {
+  const card = await newCard(A);
+  await withShop(A.id, (db) => S.askApproval(db, A.cashier, card.id));
+  const mine = async () => (await withShop(A.id, C.approvals)).length;
+  const before = await mine();
+  await withShop(A.id, (db) => db.query('select forget_card($1)', [card.id]));
+  assert.equal(await mine(), before - 1);
+  assert.ok((await withShop(A.id, (db) => C.activity(db, { limit: 1000 }))).every((e) => typeof e.gone === 'boolean'));
+});
+
+test('a card never shows more stamps than it needs', () => {
+  assert.equal(S.cardView({ stamp_count: 8, stamps_needed: 4 }).count, 4);
+  assert.equal(S.cardView({ stamp_count: 8, stamps_needed: 4 }).full, true);
+});
